@@ -5,8 +5,8 @@ function drawScene(c, art, meow, work) {
   const pi=Math.PI, clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>.5-.5*Math.cos(pi*clamp(x));
   c.save(); c.imageSmoothingEnabled=false;
-  if (base.width===432) c.drawImage(base,0,0);
-  else c.drawImage(base,1160,244,432,432,0,0,432,432);
+  c.translate(1160,244);
+  c.drawImage(base,1160,244,432,432,0,0,432,432);
   function shape(pts) {
     c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);c.closePath();
   }
@@ -153,16 +153,10 @@ function drawScene(c, art, meow, work) {
 }
 if(typeof module!=='undefined')module.exports=drawScene;
 
-// Run the two animation cycles independently over the original still image.
+// Keep the panorama and animation on one surface. Some mobile browsers
+// dim images separately from canvases when applying their dark mode.
 async function startHomeAnimation() {
   const world = document.querySelector('img.world');
-  const layer = document.querySelector('canvas.fx');
-  const ctx = layer.getContext('2d');
-  const buffer = document.createElement('canvas');
-  buffer.width = buffer.height = 432;
-  const c = buffer.getContext('2d');
-  if (!ctx || !c) return;
-
   const art = {base: world};
   await Promise.all([world.decode(), ...['milk', 'patch'].map(async key => {
     const img = new Image();
@@ -171,13 +165,24 @@ async function startHomeAnimation() {
     art[key] = img;
   })]);
 
+  const layer = document.createElement('canvas');
+  layer.className = 'world fx';
+  layer.width = world.naturalWidth;
+  layer.height = world.naturalHeight;
+  layer.setAttribute('role', 'img');
+  layer.setAttribute('aria-label', world.alt);
+  const ctx = layer.getContext('2d', {alpha: false});
+  if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let clock = 0, last = performance.now(), frame, timer;
   let meowAt = .65, workAt = 3.3;
 
   function paint() {
-    drawScene(c, art, clock - meowAt, clock - workAt);
-    ctx.drawImage(buffer, 1160, 244);
+    drawScene(ctx, art, clock - meowAt, clock - workAt);
+  }
+  function paintPanorama() {
+    ctx.drawImage(world, 0, 0);
+    paint();
   }
   function tick(now) {
     clock += (now - last) / 1000;
@@ -206,6 +211,9 @@ async function startHomeAnimation() {
       tick(last);
     }
   }
+  paintPanorama();
+  layer.addEventListener('contextrestored', paintPanorama);
+  world.replaceWith(layer);
   document.addEventListener('visibilitychange', syncPlayback);
   reduced.addEventListener('change', syncPlayback);
   syncPlayback();
