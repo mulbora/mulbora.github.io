@@ -125,7 +125,9 @@
     clearTimeout(timer);
     if (document.hidden) return;
     const now = new Date();
-    const seconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const fixedHour = document.documentElement.dataset.weatherHour;
+    const seconds = fixedHour ? Number(fixedHour) * 3600 :
+      now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
     const changing = drawLights(seconds);
     let current = night;
     let interval = changing ? 5 : 60;
@@ -142,7 +144,7 @@
       current = next;
     }
     if (current) show(current, current, 0);
-    timer = setTimeout(sync, (interval - seconds % interval) * 1000 - now.getMilliseconds());
+    if (!fixedHour) timer = setTimeout(sync, (interval - seconds % interval) * 1000 - now.getMilliseconds());
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -153,6 +155,7 @@
     sync();
   });
   document.addEventListener('visibilitychange', sync);
+  window.addEventListener('scenetime', sync);
   window.addEventListener('pageshow', sync);
   sync();
 })();

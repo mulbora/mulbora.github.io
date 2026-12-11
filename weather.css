@@ -325,11 +325,448 @@ body[data-sky='3'] .town-lights {
   top: 0;
   left: 0;
   width: 100%;
-  opacity: .66;
+  opacity: 0.66;
   mask-image: linear-gradient(#000 68%, transparent);
 }
-body[data-sky="1"] .role,
-body[data-sky="1"] .title h2 {
+body[data-sky='1'] .role,
+body[data-sky='1'] .title h2 {
   color: #fffae5;
-  text-shadow: 0 2px #14213f, 1px 0 #14213f;
+  text-shadow:
+    0 2px #14213f,
+    1px 0 #14213f;
+}
+
+/* Switch between local conditions and a temporary scene. */
+#weather-place[data-demo] {
+  background: #e3f3df;
+  box-shadow:
+    inset 0 -3px #b2d6bb,
+    0 2px #192e48;
+  color: #115647;
+}
+#weather-place[data-demo]:hover {
+  background: #f2ffe6;
+}
+#region {
+  width: min(94vw, 486px);
+  max-height: 96dvh;
+  scrollbar-width: thin;
+  box-shadow:
+    inset 0 0 0 3px #fffdec,
+    inset 0 0 0 5px #d5ae6d,
+    0 6px #13243b,
+    0 15px 30px #05142135;
+  border-radius: 9px;
+}
+#region::backdrop {
+  background: #0b172f9e;
+}
+#region [hidden] {
+  display: none !important;
+}
+#region [data-close] {
+  top: 19px;
+  right: 20px;
+  font: 700 22px/1 monospace;
+  box-shadow: 0 2px #192e48;
+  background: #fffdf3;
+  border-radius: 4px;
+  height: 30px;
+  width: 31px;
+}
+#region h2 {
+  font-size: 21px;
+  margin: 0 0 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 1.5;
+}
+#region h2 svg {
+  width: 32px;
+  height: 28px;
+}
+#region svg {
+  shape-rendering: crispEdges;
+  vertical-align: middle;
+}
+#region .region-body {
+  padding: 20px 23px 22px;
+}
+#weather-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: #e8e1c9;
+  border: 2px solid #243954;
+  border-radius: 6px;
+  padding: 3px;
+  margin: 0 0 14px;
+}
+#weather-switch button,
+#time-pick button {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #475970;
+  min-height: 36px;
+  border-radius: 3px;
+}
+#weather-switch svg {
+  height: 16px;
+  width: 16px;
+}
+#weather-switch button[aria-pressed='true'] {
+  background: #12695f;
+  box-shadow:
+    inset 0 -3px #064b46,
+    inset 0 2px #24877a;
+  color: #fffbe5;
+}
+#weather-switch button[aria-pressed='false']:hover,
+#time-pick button:not(:disabled, [aria-pressed='true']):hover {
+  background: #f7f2df;
+  color: #183858;
+}
+#pick-panel .vista {
+  position: relative;
+  aspect-ratio: 2.36;
+  border: 2px solid #1c334c;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #304968;
+  margin-bottom: 13px;
+}
+#land {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 47%;
+  image-rendering: auto;
+}
+#scene-tag,
+#flash {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font: 13px/1.4 Galmuri;
+  padding: 5px 9px;
+  color: #fffbde;
+  background: #102442d9;
+  border: 1px solid #ccdff359;
+  border-radius: 3px;
+}
+#flash {
+  right: 8px;
+  left: auto;
+  color: #ffde7c;
+  border-color: #ffde7ca6;
+}
+#flash:hover {
+  background: #152946;
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px 8px;
+}
+#choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  position: relative;
+  background: #fffff7;
+  border: 2px solid #788594;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 -4px #e7e3d3,
+    0 2px #bcc0b6;
+}
+#choices button svg {
+  width: 35px;
+  height: 32px;
+}
+#choices button:hover {
+  border-color: #0f6d61;
+  background: #f1faed;
+}
+#choices button[aria-pressed='true'] {
+  background: #ffdf87;
+  box-shadow:
+    inset 0 -4px #eeae45,
+    0 2px #253853;
+  border-color: #253853;
+}
+#choices button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 13px;
+  height: 12px;
+  background: #175b52;
+  clip-path: polygon(
+    0 38%,
+    22% 38%,
+    22% 56%,
+    41% 56%,
+    41% 37%,
+    56% 37%,
+    56% 20%,
+    72% 20%,
+    72% 3%,
+    99% 3%,
+    99% 38%,
+    83% 38%,
+    83% 55%,
+    68% 55%,
+    68% 72%,
+    55% 72%,
+    55% 91%,
+    25% 91%,
+    25% 77%,
+    10% 77%,
+    10% 61%,
+    0 61%
+  );
+}
+.time-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  color: #31485e;
+  font: 700 14px Galmuri;
+  border-top: 2px solid #e5d4ab;
+  padding-top: 11px;
+}
+#time-pick {
+  display: flex;
+  gap: 6px;
+}
+#time-pick button {
+  border: 2px solid #abac9d;
+  background: #fffef5;
+  border-radius: 4px;
+  padding: 3px 15px;
+  gap: 6px;
+  font-size: 14px;
+  min-height: 34px;
+}
+#time-pick svg {
+  height: 18px;
+  width: 18px;
+}
+#time-pick button[aria-pressed='true'] {
+  color: #20344c;
+  background: #fff0bd;
+  border-color: #273b52;
+  box-shadow: inset 0 -2px #edd08a;
+}
+#time-pick #night[aria-pressed='true'] {
+  background: #233a5c;
+  color: #fff8dd;
+  box-shadow: inset 0 -2px #12213b;
+}
+#night:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#tip {
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
+    sans-serif;
+  margin: 9px 0 13px;
+  color: #53627a;
+  letter-spacing: -0.03em;
+}
+#show-home {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: #ffce5b;
+  border: 2px solid #172c43;
+  border-radius: 5px;
+  color: #152f48;
+  padding: 10px 8px 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow:
+    inset 0 3px #ffed98,
+    inset 0 -5px #eea438,
+    0 3px #172c43;
+}
+#show-home:hover {
+  background: #ffdc75;
+}
+#show-home svg {
+  width: 13px;
+  height: 14px;
+}
+#region button:active {
+  transform: translateY(1px);
+}
+#live-panel #summary {
+  background: #e8f4e4;
+  border: 1px solid #b1cdb7;
+  border-radius: 4px;
+  padding: 9px 11px;
+  font-size: 14px;
+}
+#live-panel #cities {
+  max-height: min(26dvh, 205px);
+}
+#live-panel .credits {
+  gap: 5px;
+}
+html[data-weather-hour] .daylight .scene .world,
+html[data-weather-hour] .daylight .scene::before,
+html[data-weather-hour] .daylight .scene::after,
+html.switching .scene .world,
+html.switching .scene::before,
+html.switching .scene::after {
+  transition: none !important;
+}
+@media (max-width: 490px), (max-height: 675px) {
+  #region .region-body {
+    padding: 16px 16px 18px;
+  }
+  #region [data-close] {
+    top: 14px;
+    right: 16px;
+    width: 29px;
+    height: 28px;
+  }
+  #region h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  #weather-switch {
+    margin-bottom: 11px;
+  }
+  #weather-switch button {
+    font-size: 14px;
+    min-height: 33px;
+  }
+  #choices {
+    gap: 8px 6px;
+  }
+  #choices button {
+    font-size: 13px;
+    gap: 2px;
+    padding: 7px 0;
+  }
+  #choices button svg {
+    width: 30px;
+    height: 28px;
+  }
+  #choices button[aria-pressed='true']::after {
+    width: 11px;
+    height: 10px;
+  }
+  #pick-panel .vista {
+    margin-bottom: 10px;
+  }
+  #scene-tag,
+  #flash {
+    font-size: 11px;
+    padding: 4px 6px;
+    top: 6px;
+  }
+  #time-pick button {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+  #tip {
+    font-size: 12px;
+    margin: 8px 0 11px;
+  }
+  .time-line {
+    margin-top: 13px;
+    padding-top: 9px;
+  }
+  #show-home {
+    font-size: 15px;
+    padding: 9px 8px 11px;
+  }
+}
+@media (max-height: 610px) and (min-width: 540px) {
+  #region {
+    width: min(94vw, 780px);
+  }
+  #region:has(#pick-panel[hidden]) {
+    width: min(94vw, 456px);
+  }
+  #pick-panel {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 8px 15px;
+    align-items: center;
+  }
+  #pick-panel .vista {
+    grid-row: 1/3;
+    align-self: stretch;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  #land {
+    position: absolute;
+    inset: 0;
+  }
+  #choices {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #choices button {
+    font-size: 12px;
+  }
+  #choices button svg {
+    width: 26px;
+    height: 22px;
+  }
+  .time-line {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  #tip {
+    margin: 0;
+  }
+  #region .region-body {
+    padding: 12px 16px 16px;
+  }
+  #weather-switch {
+    margin-bottom: 10px;
+  }
+  #region h2 {
+    margin-bottom: 7px;
+  }
+}
+@media (max-height: 610px) and (max-width: 539px) {
+  #pick-panel .vista {
+    aspect-ratio: 2.85;
+  }
+  #choices button svg {
+    width: 25px;
+    height: 24px;
+  }
+  .time-line {
+    margin-top: 10px;
+    padding-top: 7px;
+  }
 }

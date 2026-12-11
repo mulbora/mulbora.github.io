@@ -27,6 +27,8 @@
   let choosePath, frame, timer, pass = 0;
 
   function isMeteorTime(now) {
+    const fixedHour = document.documentElement.dataset.weatherHour;
+    if (fixedHour) return fixedHour === '23';
     return now.getHours() >= 21 || now.getHours() < 4;
   }
 
@@ -35,6 +37,7 @@
     if (document.hidden || reduced.matches) return;
     const now = new Date();
     if (!isMeteorTime(now)) {
+      if (document.documentElement.dataset.weatherHour) return;
       const evening = new Date(now);
       evening.setHours(21, 0, 0, 0);
       timer = setTimeout(schedule, evening - now);
@@ -118,6 +121,7 @@
   }
 
   document.addEventListener('visibilitychange', restart);
+  window.addEventListener('scenetime', restart);
   reduced.addEventListener('change', restart);
   schedule();
 

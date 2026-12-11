@@ -649,7 +649,7 @@ window.attachWeather = function (world, actor, redraw) {
     boltOffset = 0,
     lastHeat = -Infinity;
   function daylight() {
-    const h = new Date().getHours();
+    const h = Number(document.documentElement.dataset.weatherHour || new Date().getHours());
     return h >= 6 && h < 19;
   }
   function update(now) {
@@ -694,9 +694,18 @@ window.attachWeather = function (world, actor, redraw) {
     last = 0;
     lastHeat = -Infinity;
     update(performance.now());
+    if (reduced.matches) chip.dispatchEvent(new Event('weatherdrawn'));
+  }
+  let flashRequested = false;
+  function flash() {
+    if (reduced.matches || chip.dataset.demo !== '폭우') return;
+    // A first visit may still be decoding the rain backdrop.
+    flashRequested = !storm;
+    if (storm) nextBolt = performance.now() / 1000 + 0.48;
   }
   async function change() {
     const request = ++revision;
+    if (chip.dataset.demo !== '폭우') flashRequested = false;
     let type = Number(chip.dataset.effect ?? -1);
     const nextStorm = type === 1 && chip.dataset.storm === 'true';
     const nextWind = chip.dataset.windy === 'true';
@@ -720,6 +729,7 @@ window.attachWeather = function (world, actor, redraw) {
     hot = nextHeat;
     storm = type === 1 && nextStorm;
     if (storm !== wasStorm) resetLightning();
+    if (storm && flashRequested) flash();
     if (type < 0) delete document.body.dataset.sky;
     else document.body.dataset.sky = String(type);
     if (heatLayer) heatLayer.hidden = !hot;
@@ -737,6 +747,9 @@ window.attachWeather = function (world, actor, redraw) {
   resize.observe(scene);
   resize.observe(effects);
   reduced.addEventListener('change', playbackChanged);
+  window.addEventListener('scenetime', restart);
+  chip.addEventListener('trybolt', flash);
   chip.addEventListener('weatherchange', change);
+  if (reduced.matches) chip.dispatchEvent(new Event('weatherdrawn'));
   change();
 };
