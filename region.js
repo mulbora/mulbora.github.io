@@ -86,7 +86,10 @@
         : !day && condition === '구름 조금'
           ? moon + cloud
           : symbols[condition];
-    get('#place').textContent = label(active);
+    const countryName = document.createElement('span');
+    countryName.className = 'place-country';
+    countryName.textContent = active.country + ' · ';
+    get('#place').replaceChildren(countryName, active.city);
     const description =
       label(active) +
       ' · ' +
