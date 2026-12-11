@@ -66,12 +66,15 @@
   symbols['흐림'] = cloud;
   symbols['구름 조금'] = symbols['맑음'] + cloud;
   symbols['비'] = cloud + '<path fill="#237fbd" d="M4 14h2v4H4zM9 15h2v4H9zM14 14h2v4h-2z"/>';
+  symbols['폭우'] =
+    cloud +
+    '<path fill="#995223" d="M9 7h6l-3 5h4L7 20l2-6H5z"/><path fill="#ffcf46" d="M10 8h3l-3 5h3l-4 4 1-4H7z"/>';
   symbols['눈'] =
     cloud + '<path fill="#3981a9" d="M3 15h4v2H3zm1-1h2v4H4zm5 2h2v2H9zm4-1h4v2h-4zm1-1h2v4h-2z"/>';
   symbols['안개'] = cloud + '<path fill="#597688" d="M0 14h16v2H0zm4 3h16v2H4z"/>';
   const moon =
     '<path fill="#45567b" d="M8 1h5v2h-2v6h3v2h5v3h-2v3h-3v2H6v-2H3v-3H1V7h2V4h3V2h2z"/><path fill="#ffcb54" d="M7 4h2v6h2v2h2v1h3v2h-3v2H7v-2H5v-2H3V8h2V6h2z"/><path fill="#d18b30" d="M15 2h2v2h2v1h-2v2h-2V5h-2V4h2z"/>';
-  function display(condition, temperature, day = 1) {
+  function display(condition, temperature, day = 1, extras = []) {
     get('#weather-icon').innerHTML =
       !day && condition === '맑음'
         ? moon
@@ -82,7 +85,7 @@
     const description =
       label(active) +
       ' · ' +
-      condition +
+      [condition, ...extras].join(' · ') +
       (Number.isFinite(temperature) ? ' ' + Math.round(temperature) + '°C' : '');
     get('#summary').textContent = description;
     chip.title = description + ' · 지역 변경';
@@ -109,12 +112,15 @@
     if (code === 3) return ['흐림', 0];
     if ([45, 48].includes(code)) return ['안개', 3];
     if ([71, 73, 75, 77, 85, 86].includes(code)) return ['눈', 2];
-    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code))
-      return ['비', 1];
+    if ([65, 67, 82, 95, 96, 97, 99].includes(code)) return ['폭우', 1];
+    if ([51, 53, 55, 56, 57, 61, 63, 66, 80, 81].includes(code)) return ['비', 1];
     throw Error('unknown condition');
   }
-  function paint(type) {
+  function paint(type, storm = false, windy = false, hot = false) {
     chip.dataset.effect = type;
+    chip.dataset.storm = String(storm);
+    chip.dataset.windy = String(windy);
+    chip.dataset.hot = String(hot);
     chip.dispatchEvent(new Event('weatherchange'));
   }
   async function weather() {
@@ -126,12 +132,19 @@
       const { current } = await request('https://api.open-meteo.com/v1/forecast', {
         latitude: active.lat,
         longitude: active.lon,
-        current: 'weather_code,temperature_2m,is_day',
+        current: 'weather_code,temperature_2m,is_day,wind_speed_10m,apparent_temperature',
+        wind_speed_unit: 'ms',
       });
       if (serial !== lookup) return;
       const [name, id] = effect(current.weather_code);
-      display(name, current.temperature_2m, current.is_day);
-      paint(id);
+      const windy = current.wind_speed_10m >= 10;
+      const hot =
+        current.is_day === 1 && current.weather_code <= 1 && current.apparent_temperature >= 33;
+      const extras = [];
+      if (windy) extras.push('강풍');
+      if (hot) extras.push('무더위');
+      display(name, current.temperature_2m, current.is_day, extras);
+      paint(id, name === '폭우', windy, hot);
     } catch {
       if (serial === lookup) {
         display('날씨 확인 불가');
