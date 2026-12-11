@@ -98,3 +98,11 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
 @media(min-width:510px) and (min-aspect-ratio:6/5) and (max-height:370px){
  .talk{width:62%;padding:8px 10px;gap:6px}.face{width:40px}.pager{position:absolute;inset:4px 9px auto auto}.pager button{min-height:0;height:26px}.speaker{margin-bottom:3px}#hint{display:none}.title h2{font-size:13px}.title h1{margin-bottom:3px}.buttons{margin-top:4px}
 }
+
+/* Apply the same grade to the panorama and the sky visible beyond its mask. */
+.daylight .scene::before,.daylight .scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+.daylight .scene::before{z-index:-2;background:inherit}
+.daylight .scene::after{z-index:-1;background:var(--sky-tint,transparent);transition:background-color 10s linear}
+.daylight .scene .world,.daylight .scene::before{filter:var(--sky-filter,none);transition:filter 10s linear}
