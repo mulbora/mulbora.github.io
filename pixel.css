@@ -104,5 +104,19 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
   content:"";position:absolute;inset:0;pointer-events:none;
 }
 .daylight .scene::before{z-index:-2;background:inherit}
-.daylight .scene::after{z-index:-1;background:var(--sky-tint,transparent);transition:background-color 10s linear}
-.daylight .scene .world,.daylight .scene::before{filter:var(--sky-filter,none);transition:filter 10s linear}
+.daylight .scene::after{
+  z-index:-1;background-color:var(--sky-tint,transparent);transition:background-color 10s linear;
+  background-image:linear-gradient(180deg,
+    rgba(8,13,49,calc(.88 * var(--midnight,0))),
+    rgba(17,26,81,calc(.64 * var(--midnight,0))) 42%,
+    rgba(17,29,80,calc(.34 * var(--midnight,0))) 68%,
+    rgba(5,11,46,calc(.69 * var(--midnight,0))));
+}
+.daylight .scene .world:not(.reflection),.daylight .scene::before{filter:var(--sky-filter,none);transition:filter 10s linear}
+
+/* The light map shares the panorama's crop, but sits above the night tint. */
+.scene .reflection{
+  z-index:0;pointer-events:none;mix-blend-mode:color-dodge;
+  opacity:calc(var(--midnight,0) * var(--spill,.44));
+}
+.night-ink .role,.night-ink .title h2{color:#fffae5;text-shadow:0 2px #14213f,1px 0 #14213f}

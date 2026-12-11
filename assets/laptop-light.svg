@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887">
+  <!-- Soft, directional screen spill, in the same local coordinates as drawScene. -->
+  <defs>
+    <radialGradient id="cool">
+      <stop stop-color="#80b5df"/>
+      <stop offset=".5" stop-color="#70afee" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#619af4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fur">
+      <stop stop-color="#a1b3c2"/>
+      <stop offset=".48" stop-color="#8ca4bd" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#729ee0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="shirt">
+      <path d="M157 226L174 209 181 207 197 215 222 216 249 195 267 203 292 222 304 254 308 292 290 299 274 315 246 310 230 302 189 304 180 285Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(1160 244)" fill="url(#cool)">
+    <ellipse cx="177" cy="167" rx="86" ry="82" opacity=".69"/>
+    <ellipse cx="174" cy="226" rx="98" ry="108" clip-path="url(#shirt)" opacity=".76"/>
+    <ellipse cx="205" cy="280" rx="68" ry="51" opacity=".54"/>
+    <ellipse cx="159" cy="227" rx="58" ry="36" opacity=".55"/>
+    <ellipse cx="291" cy="321" rx="70" ry="68" fill="url(#fur)" opacity=".68"/>
+    <ellipse cx="322" cy="357" rx="77" ry="47" fill="url(#fur)" opacity=".35"/>
+  </g>
+</svg>

@@ -94,8 +94,10 @@ function drawScene(c, art, meow, work) {
     }
     c.restore();
   }
+  let power = 0;
   if (work>=0 && work<5.8) {
-    const t=work, power=ease(t/.7)*ease((5.8-t)/.92)*(.955+.045*Math.sin(t*4.3));
+    const t=work;
+    power=ease(t/.7)*ease((5.8-t)/.92)*(.955+.045*Math.sin(t*4.3));
     c.save();c.globalAlpha=power;
     // Reflected cool light on the surfaces facing the display, with the lid as an occluder.
     const tint=(path,x,y,r,inner,outer,opacity)=>{
@@ -150,13 +152,15 @@ function drawScene(c, art, meow, work) {
     c.restore();
   }
   c.restore();
+  return power;
 }
 if(typeof module!=='undefined')module.exports=drawScene;
 
 // Keep the panorama and animation on one surface. Some mobile browsers
 // dim images separately from canvases when applying their dark mode.
 async function startHomeAnimation() {
-  const world = document.querySelector('img.world');
+  const world = document.querySelector('img.world:not(.reflection)');
+  const reflection = document.querySelector('.reflection');
   const art = {base: world};
   await Promise.all([world.decode(), ...['milk', 'patch'].map(async key => {
     const img = new Image();
@@ -178,7 +182,8 @@ async function startHomeAnimation() {
   let meowAt = .65, workAt = 3.3;
 
   function paint() {
-    drawScene(ctx, art, clock - meowAt, clock - workAt);
+    const power = drawScene(ctx, art, clock - meowAt, clock - workAt);
+    if (reflection) reflection.style.setProperty('--spill', (.44 + .56 * power).toFixed(3));
   }
   function paintPanorama() {
     ctx.drawImage(world, 0, 0);
