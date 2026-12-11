@@ -122,3 +122,13 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
 .night-ink .role,.night-ink .title h2{color:#fffae5;text-shadow:0 2px #14213f,1px 0 #14213f}
 
 .scene .town-lights{z-index:0;pointer-events:none;mix-blend-mode:screen;image-rendering:auto}
+
+/* Keep the star field out of the daytime layout and above the night tint. */
+.star-field{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:var(--starlight,0)}
+.starry .star-field{display:block}
+.star-field i{position:absolute;display:block;width:var(--dot);height:var(--dot);background:currentColor;opacity:var(--hi);animation:twinkle var(--speed) ease-in-out var(--phase) infinite}
+.star-field .glint{box-shadow:0 0 6px 1px #aaceff77}
+.star-field .glint::after{content:"";position:absolute;inset:0;background:currentColor;box-shadow:0 -2px,0 2px,-2px 0,2px 0;animation:flare var(--speed) ease-in-out var(--phase) infinite}
+@keyframes twinkle{0%,100%{opacity:var(--lo)}28%{opacity:var(--mid)}52%{opacity:var(--hi)}74%{opacity:var(--mid)}}
+@keyframes flare{0%,25%,80%,100%{opacity:0}52%{opacity:.84}}
+@media(prefers-reduced-motion:reduce){.star-field i,.star-field .glint::after{animation:none}.star-field .glint::after{opacity:.36}}

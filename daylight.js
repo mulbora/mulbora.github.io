@@ -71,6 +71,11 @@
     const elapsed = seconds >= 19 * 3600 ? seconds - 19 * 3600 : 6 * 3600 - seconds;
     const time = Math.min(duration, Math.max(0, elapsed));
     const changing = elapsed >= 0 && elapsed <= duration;
+    // Stars share the two-hour dusk/dawn clock, with a smooth overall fade.
+    const progress = time / duration;
+    document.documentElement.classList.toggle('starry', time > 0);
+    style.setProperty('--starlight', progress * progress * (3 - 2 * progress));
+
     const layer = document.querySelector('.town-lights');
     if (!layer || time === previousTime) return changing;
     const ctx = layer.getContext('2d');
