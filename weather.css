@@ -1,0 +1,335 @@
+#weather-place {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a344a;
+  padding: 6px 9px;
+  background: #f7edce;
+  border: 2px solid #35475a;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 -3px #e5cd97,
+    0 2px #192e48;
+  min-width: 0;
+  max-width: 23vw;
+}
+#weather-place:hover {
+  background: #ffdf88;
+}
+#weather-place svg {
+  width: 26px;
+  height: 24px;
+  flex: none;
+}
+#place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#weather-place::after {
+  content: '';
+  border-top: 6px solid #27384c;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+#region {
+  padding: 0;
+  width: min(92vw, 454px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.region-body {
+  padding: 22px 24px;
+  position: relative;
+}
+#region h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+#summary {
+  font: 700 15px/1.6 Galmuri;
+  color: #126859;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+#modes,
+.search-row,
+.region-body .credits {
+  display: flex;
+  gap: 8px;
+}
+#modes button,
+.search-row button {
+  padding: 9px 12px;
+  font-size: 14px;
+  border: 2px solid #23384d;
+  border-radius: 4px;
+  background: #fffdf3;
+  box-shadow: 0 2px #23384d;
+  font-weight: 700;
+}
+#modes button {
+  flex: 1;
+}
+#modes [aria-pressed='true'],
+.search-row button {
+  background: #ffcf57;
+  box-shadow:
+    inset 0 -3px #edaa44,
+    0 2px #23384d;
+}
+#feedback {
+  font-size: 14px;
+  color: #844411;
+  margin-top: 12px;
+}
+#feedback:empty {
+  display: none;
+}
+#city-search label {
+  display: block;
+  font: 700 14px Galmuri;
+  margin: 16px 0 8px;
+}
+.search-row input {
+  min-width: 0;
+  flex: 1;
+  font: 16px sans-serif;
+  border: 2px solid #667588;
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #192e48;
+}
+#cities {
+  margin: 12px 0;
+  max-height: min(26dvh, 224px);
+  overflow: auto;
+  border-block: 2px solid #dfceac;
+}
+#cities button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  width: 100%;
+  padding: 9px 8px;
+  font-size: 14px;
+  border-bottom: 1px solid #e1d6ba;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#cities button:last-child {
+  border: 0;
+}
+#cities button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: 2px solid #6a7c87;
+  box-sizing: border-box;
+  flex: none;
+}
+#cities button[aria-pressed='true'] {
+  color: #086350;
+  background: #dff0d7;
+  font-weight: 700;
+}
+#cities button[aria-pressed='true']::before {
+  background: #09755f;
+  border-color: #09755f;
+}
+#cities button:hover {
+  background: #ffedb8;
+}
+#cities small {
+  font-family: system-ui, sans-serif;
+  color: #486175;
+  margin-left: auto;
+}
+#region .fine,
+.region-body .credits {
+  font:
+    12px/1.55 system-ui,
+    sans-serif;
+  color: #54606c;
+  letter-spacing: -0.02em;
+}
+.region-body .credits {
+  margin-top: 9px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#region .credits a {
+  font: inherit;
+  color: #036456;
+}
+#region button:focus-visible,
+#region input:focus-visible {
+  outline: 2px solid #007563;
+  outline-offset: -2px;
+}
+body[data-sky] .star-field,
+body[data-sky] .meteor {
+  display: none;
+}
+.scene .precip {
+  pointer-events: none;
+  z-index: 0;
+}
+.daylight .scene .world.precip {
+  filter: none;
+  transition: none;
+}
+@media (max-width: 1020px) {
+  #weather-place {
+    font-size: 12px;
+    gap: 6px;
+    max-width: 20vw;
+    padding: 4px 6px;
+  }
+  #weather-place svg {
+    width: 21px;
+  }
+  header nav {
+    gap: 4px;
+  }
+  header nav a {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 760px) {
+  #weather-place {
+    max-width: 46vw;
+    font-size: 12px;
+    gap: 6px;
+    border-width: 2px;
+    padding: 2px 7px;
+  }
+  #weather-place svg {
+    height: 23px;
+  }
+  header .navrow nav {
+    order: 2;
+  }
+  #region .region-body {
+    padding: 18px;
+  }
+  #region .credits {
+    display: flex;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  #weather-place {
+    padding: 2px 4px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  #modes button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 510px) and (min-aspect-ratio: 6/5) and (max-height: 610px) {
+  header .navrow nav {
+    order: 0;
+    gap: 1px;
+  }
+  #weather-place {
+    max-width: 31vw;
+    font-size: 11px;
+  }
+  header .contact span,
+  header .brand span {
+    display: none;
+  }
+  header nav a {
+    padding-inline: 2px;
+  }
+}
+
+/* The portrait layout has a band of sky above the panorama. */
+@media (max-width: 760px), (max-aspect-ratio: 13/10) {
+  body[data-sky] .scene {
+    background: linear-gradient(var(--cloud-top), var(--cloud-edge) 48%, #244757 84%);
+  }
+  body[data-sky='0'] {
+    --cloud-top: #8ca2b8;
+    --cloud-edge: #c3d3e1;
+  }
+  body[data-sky='1'] {
+    --cloud-top: #435f7c;
+    --cloud-edge: #829db7;
+  }
+  body[data-sky='2'] {
+    --cloud-top: #b1cade;
+    --cloud-edge: #dfeefa;
+  }
+  body[data-sky='3'] {
+    --cloud-top: #98b8be;
+    --cloud-edge: #d1e2e1;
+  }
+}
+#weather-place {
+  flex-shrink: 1;
+}
+.navrow .brand,
+.navrow .contact,
+header nav a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#weather-icon {
+  shape-rendering: crispEdges;
+}
+#weather-place[hidden],
+.scene .precip[hidden] {
+  display: none;
+}
+#region .credits a {
+  margin-top: 0;
+}
+body[data-sky='3'] .town-lights {
+  filter: drop-shadow(0 0 6px #ffbc5aaf);
+}
+@media (max-width: 760px) {
+  header .navrow nav {
+    gap: 0;
+  }
+  header .navrow nav a {
+    padding-inline: 2px;
+  }
+  #weather-place {
+    max-width: min(46vw, calc(100% - 163px));
+  }
+}
+@media (max-width: 360px) {
+  .navrow .contact span {
+    display: none;
+  }
+  #weather-place {
+    max-width: 52vw;
+  }
+}
+@media (min-width: 510px) and (min-aspect-ratio: 6/5) and (max-height: 610px) {
+  #weather-place {
+    max-width: 31vw;
+  }
+}
+.sky-drops {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: .66;
+  mask-image: linear-gradient(#000 68%, transparent);
+}
+body[data-sky="1"] .role,
+body[data-sky="1"] .title h2 {
+  color: #fffae5;
+  text-shadow: 0 2px #14213f, 1px 0 #14213f;
+}

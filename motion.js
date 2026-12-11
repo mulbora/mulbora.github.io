@@ -186,7 +186,7 @@ async function startHomeAnimation() {
     if (reflection) reflection.style.setProperty('--spill', (.44 + .56 * power).toFixed(3));
   }
   function paintPanorama() {
-    ctx.drawImage(world, 0, 0);
+    ctx.drawImage(art.base, 0, 0);
     paint();
   }
   function tick(now) {
@@ -222,5 +222,6 @@ async function startHomeAnimation() {
   document.addEventListener('visibilitychange', syncPlayback);
   reduced.addEventListener('change', syncPlayback);
   syncPlayback();
+  window.attachWeather?.(world, art, paintPanorama);
 }
 startHomeAnimation().catch(error => console.warn('Home animation unavailable', error));

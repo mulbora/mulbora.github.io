@@ -32,6 +32,8 @@ if ($('.scene')) {
   document.addEventListener('visibilitychange', scheduleNext);
   $('[data-mail]').addEventListener('click', () => clearTimeout(autoAdvance));
   $('#contact').addEventListener('close', scheduleNext);
+  $('#weather-place')?.addEventListener('click',()=>clearTimeout(autoAdvance));
+  $('#region')?.addEventListener('close',scheduleNext);
   scheduleNext();
   next.addEventListener('click', advance);
   scene.addEventListener('click', e => {
