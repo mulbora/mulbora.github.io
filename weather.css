@@ -6,16 +6,21 @@
 .weather-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 3px;
   min-width: 0;
 }
 .weather-source {
-  flex: none;
-  padding-block: 6px;
-  font: 600 12px/1.4 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
   color: #086350;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.weather-source:hover,
+.weather-source:focus-visible {
+  color: #064b40;
+  background: #e4f1df;
 }
 #weather-place[data-demo] + .weather-source {
   display: none;
@@ -224,7 +229,6 @@ body[data-sky] .meteor {
 @media (max-width: 760px) {
   .weather-group {
     max-width: calc(100% - 170px);
-    gap: 6px;
   }
   #weather-place {
     max-width: 46vw;
