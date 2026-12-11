@@ -4,8 +4,21 @@
  function track(){
    if(!marker)return;
    const list=all('.entry:not([hidden])');
-   const ref=list.reduce((current,item)=>item.getBoundingClientRect().top<innerHeight*.4?item:current,list[0]);
-   if(ref)marker.style.transform='translateY('+(ref.offsetTop+(innerWidth<=760?10:16))+'px)';
+   if(!list.length)return;
+   const first=list[0], last=list[list.length-1];
+   const page=document.scrollingElement;
+   const limit=Math.max(0,page.scrollHeight-page.clientHeight);
+   const span=last.offsetTop-first.offsetTop;
+   // Keep the usual reading position when possible. On tall screens the
+   // last row never reaches it, so fit the route into the available scroll.
+   const anchor=first.getBoundingClientRect().top+scrollY-page.clientHeight*.4;
+   let start=Math.max(0,anchor), end=Math.min(limit,anchor+span);
+   if(end<=start){start=0;end=limit}
+   const progress=end>start?Math.min(1,Math.max(0,(scrollY-start)/(end-start))):0;
+   const target=first.offsetTop+span*progress;
+   const ref=list.reduce((near,item)=>
+     Math.abs(item.offsetTop-target)<Math.abs(near.offsetTop-target)?item:near);
+   marker.style.transform='translateY('+(ref.offsetTop+(innerWidth<=760?10:16))+'px)';
  }
  if(marker){addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.fonts.ready.then(track);track()}
  const tabs=all('[data-filter]');
