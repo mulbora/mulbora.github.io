@@ -135,3 +135,14 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
 
 /* Let the streak pass underneath the lettering. */
 .scene .title{z-index:1}
+
+/* Center the tabs on the viewport even when a classic scrollbar takes up space. */
+.inner header{container-type:inline-size}
+.inner nav{position:relative;left:calc(50vw - 50cqw)}
+@media(max-width:760px){
+  /* The second row spans the viewport minus the two 5% page insets. */
+  .inner nav{width:90vw;flex-shrink:0;left:calc(5vw - 5cqw)}
+}
+@media(min-width:510px) and (min-aspect-ratio:6/5) and (max-height:610px){
+  .inner nav{width:auto;left:calc(50vw - 50cqw)}
+}
