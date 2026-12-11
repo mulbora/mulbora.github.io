@@ -164,7 +164,7 @@ async function startHomeAnimation() {
   const art = {base: world};
   await Promise.all([world.decode(), ...['milk', 'patch'].map(async key => {
     const img = new Image();
-    img.src = 'assets/' + key + '.png';
+    img.src = 'assets/web/' + key + '.webp';
     await img.decode();
     art[key] = img;
   })]);
@@ -181,15 +181,28 @@ async function startHomeAnimation() {
   let clock = 0, last = performance.now(), frame, timer;
   let meowAt = .65, workAt = 3.3;
 
+  let spill;
   function paint() {
     const power = drawScene(ctx, art, clock - meowAt, clock - workAt);
-    if (reflection) reflection.style.setProperty('--spill', (.44 + .56 * power).toFixed(3));
+    const next = (.44 + .56 * power).toFixed(3);
+    if (reflection && spill !== next) {
+      spill = next;
+      reflection.style.setProperty('--spill', spill);
+    }
   }
   function paintPanorama() {
     ctx.drawImage(art.base, 0, 0);
     paint();
   }
+  // Bound canvas redraws on high-refresh displays without slowing the timeline.
+  const frameTime = 1000 / 30;
+  let nextPaint = 0;
   function tick(now) {
+    if (now + 1 < nextPaint) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    nextPaint = (now - nextPaint < frameTime ? nextPaint : now) + frameTime;
     clock += (now - last) / 1000;
     last = now;
     if (clock >= meowAt + MEOW_SECONDS) meowAt = clock + 6.6 + Math.random() * 3;
@@ -207,6 +220,7 @@ async function startHomeAnimation() {
     cancelAnimationFrame(frame);
     if (document.hidden) return;
     last = performance.now();
+    nextPaint = last;
     if (reduced.matches) {
       clock = 0;
       meowAt = .65;

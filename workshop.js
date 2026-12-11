@@ -206,13 +206,16 @@ function startMusic(){
  const notes=[392,494,587,784,659,587,494,440,349,440,523,659,587,523,440,392];
  tone(784);music=setInterval(()=>tone(notes[tick++%notes.length],.33,.026),340);
 }
+let dropObserver;
 function stopPlay(){
+ dropObserver?.disconnect();dropObserver=null;
  cancelAnimationFrame(frame);clearInterval(music);
  if(lab===2){s.playing=false;s.music=false}
 }
 const star=svg('<path fill="#7a4519" d="M10 0h4v4h2v4h8v5h-3v3h-3v7h-4v-2h-4v2H6v-7H3v-3H0V8h8V4h2z"/><path fill="#ffdc54" d="M11 2h2v4h2v4h7v2h-3v2h-3v6h-2v-2h-4v2H8v-6H5v-2H2v-2h7V6h2z"/><path fill="#fff7bc" d="M11 6h2v4h-2zM6 10h5v2H6z"/>');
 const stone=svg('<path fill="#212639" d="M6 2h10v2h4v4h2v10h-4v4H6v-2H2V8h2V4h2z"/><path fill="#b28494" d="M6 6h3V4h7v2h2v4h2v6h-4v4H8v-2H4V9h2z"/><path fill="#644d71" d="M8 9h5v5H8zM15 14h4v3h-4z"/><path fill="#ffd1ad" d="M8 6h5v2H8z"/>');
 function game(){
+ dropObserver?.disconnect();
  const k=s.step;
  const names=['빈 장면에서 시작','밀크 등장','밀크 움직이기','별을 잡아 점수 얻기','돌 피하기','소리와 함께 플레이'];
  const tips=['처음부터 완성된 게임을 요청하는 대신 한 가지 기능을 만들 때마다 실행해 봅니다.','캐릭터가 바닥에 서 있는지, 잘린 부분은 없는지 확인하세요.','밀크가 화면 밖으로 나가지 않는지 양 끝까지 이동해 보세요.','별을 잡았을 때만 점수가 오르는지 확인하세요.','별은 1점, 돌은 −1점입니다. 점수는 0점 아래로 내려가지 않습니다.','소리는 직접 켤 때만 재생됩니다. 별과 돌이 서로 다른 소리를 내는지 들어 보세요.'];
@@ -242,7 +245,7 @@ function game(){
    drop.hidden=s.round>=7;
    if(drop.hidden)return;
    drop.innerHTML=rock()?stone:star;
-   drop.style.left=path[s.round]*100+'%';drop.style.top='14%';
+   drop.style.left=path[s.round]*100+'%';drop.style.transform='translate(-50%, -50%)';
  }
  update();
  if(k===5)el('#sound').onclick=async e=>{
@@ -251,13 +254,19 @@ function game(){
    if(!b.isConnected||busy||document.hidden)return;
    s.music=!s.music;b.setAttribute('aria-pressed',s.music);b.textContent=s.music?'소리 끄기':'소리 켜기';startMusic();
  };
- let last=0,y=0;
+ // Measure the drop path once per layout and animate without changing layout.
+ let last=0,y=0,travel=0;
+ function measureDrop(){
+   travel=field.clientHeight*.72-el('#player').offsetHeight*.65;
+ }
+ const observer=new ResizeObserver(measureDrop);
+ observer.observe(field);
+ dropObserver=observer;
  function loop(t){
    if(!s.playing)return;
    if(last)y+=Math.min(70,t-last)/1550;
    last=t;
-   const end=.86-el('#player').offsetHeight/field.clientHeight*.65;
-   drop.style.top=(.14+(end-.14)*y)*100+'%';
+   drop.style.transform='translate(-50%, calc(-50% + '+(travel*y)+'px))';
    if(y>=1){
      if(Math.abs(path[s.round]-s.x)<=.08){s.hits=Math.max(0,s.hits+(rock()?-1:1));tone(rock()?145:1050,.2,.09)}
      s.round++;y=0;update();
@@ -270,7 +279,9 @@ function game(){
  };
 }
 document.addEventListener('keydown',e=>{
- if(lab!==2||busy||s.step<2||out.getBoundingClientRect().bottom<0||out.getBoundingClientRect().top>innerHeight||el('dialog[open]')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(lab!==2||busy||s.step<2||!['ArrowLeft','ArrowRight'].includes(e.key)||el('dialog[open]'))return;
+ const bounds=out.getBoundingClientRect();
+ if(bounds.bottom<0||bounds.top>innerHeight)return;
  e.preventDefault();el(e.key==='ArrowLeft'?'#left':'#right').click();
 });
 document.addEventListener('visibilitychange',()=>{

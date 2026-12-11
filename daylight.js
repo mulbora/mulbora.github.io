@@ -78,6 +78,10 @@
 
     const layer = document.querySelector('.town-lights');
     if (!layer || time === previousTime) return changing;
+    if (!time && previousTime == null) {
+      previousTime = time;
+      return changing;
+    }
     const ctx = layer.getContext('2d');
     if (!ctx) return false;
     previousTime = time;

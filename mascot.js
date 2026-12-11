@@ -61,10 +61,11 @@
       el.style.backgroundImage='none';
       el.append(layer);
     }
-    let timer, index = 0;
+    let timer, index = 0, visible = true;
     function tick() {
       clearTimeout(timer);
-      const paused = reduce.matches || document.hidden;
+      if (!visible || document.hidden) return;
+      const paused = reduce.matches;
       if (paused) index = 0;
       const [frame, duration] = cycle[index];
       if (pinned) {
@@ -77,10 +78,17 @@
       index=(index+1)%cycle.length;
       timer=setTimeout(tick,duration);
     }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return;
+      visible = entry.isIntersecting;
+      el.style.animationPlayState = visible ? 'running' : 'paused';
+      tick();
+    });
+    observer.observe(el.parentElement);
     reduce.addEventListener('change',tick);
     document.addEventListener('visibilitychange',tick);
     tick();
   }
   atlas.onload=()=>document.querySelectorAll('.cat i').forEach(install);
-  atlas.src='assets/milk-frames.png';
+  atlas.src='assets/web/milk-frames.webp';
 })();

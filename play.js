@@ -51,4 +51,23 @@ if ($('.scene')) {
 }
 $('[data-mail]').onclick=()=>$('#contact').showModal();
 $$('dialog').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}});
-$$('[data-zoom]').forEach(b=>b.onclick=()=>{const t=b.querySelector('img');$('#zoom img').src=t.src;$('#zoom img').alt=t.alt;$('#zoom').showModal()});
+const zoom = $('#zoom');
+if (zoom) {
+  $$('[data-zoom]').forEach(button => button.onclick = () => {
+    const image = button.querySelector('img');
+    const preview = new Image();
+    preview.src = image.currentSrc || image.src;
+    preview.alt = image.alt;
+    zoom.querySelector('img').replaceWith(preview);
+    zoom.showModal();
+    // A slow or failed original leaves the thumbnail visible. A previous
+    // request cannot replace a different image opened in the meantime.
+    if (!image.dataset.full) return;
+    const full = new Image();
+    full.alt = image.alt;
+    full.onload = () => {
+      if (zoom.open && preview.isConnected) preview.replaceWith(full);
+    };
+    full.src = image.dataset.full;
+  });
+}

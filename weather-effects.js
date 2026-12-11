@@ -15,7 +15,7 @@ window.attachWeather = function (world, actor, redraw) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
-  const lut = Float32Array.from({ length: 65536 }, rnd);
+  let lut;
   function noise(x, y) {
     let i = Math.floor(x),
       j = Math.floor(y),
@@ -69,6 +69,7 @@ window.attachWeather = function (world, actor, redraw) {
     c.putImageData(p, 0, 0);
   }
   function vapor(kind, night) {
+    lut ??= Float32Array.from({ length: 65536 }, rnd);
     const cloud = mk(620, 205),
       c = cloud.getContext('2d'),
       p = c.createImageData(620, 205);
@@ -90,7 +91,10 @@ window.attachWeather = function (world, actor, redraw) {
                 0.62 * Math.exp(-(((y - 150) / 15) ** 2)) +
                 0.41 * Math.exp(-(((y - 175) / 11) ** 2)))
             : clamp((n - 0.39) * 2) * clamp((123 - y) / 42);
-        p.data.set([...color, Math.round(alpha * 255)], i);
+        p.data[i] = color[0];
+        p.data[i + 1] = color[1];
+        p.data[i + 2] = color[2];
+        p.data[i + 3] = Math.round(alpha * 255);
       }
     c.putImageData(p, 0, 0);
     return cloud;
@@ -516,7 +520,7 @@ window.attachWeather = function (world, actor, redraw) {
     c.restore();
   }
 
-  const drops = Array.from({ length: 2370 }, () => [rnd() * W, rnd() * H, rnd(), rnd(), rnd()]);
+  let drops;
   function draw(canvas, id, t) {
     const c = canvas.getContext('2d'),
       w = id >> 1,
@@ -540,6 +544,7 @@ window.attachWeather = function (world, actor, redraw) {
       c.restore();
       return;
     }
+    drops ??= Array.from({ length: 2370 }, () => [rnd() * W, rnd() * H, rnd(), rnd(), rnd()]);
     const rain = w === 1;
     if (storm) {
       wash(c, night ? '#0b1431' : '#203859', 0.12);
@@ -640,7 +645,7 @@ window.attachWeather = function (world, actor, redraw) {
   let current = -1,
     revision = 0,
     frame,
-    last = 0,
+    nextDraw = 0,
     maskReady = false;
 
   let windy = false,
@@ -656,7 +661,9 @@ window.attachWeather = function (world, actor, redraw) {
     if (document.hidden || (current < 0 && !windy && !hot)) return;
     const mist = current === 0 || current === 3;
     const t = now / 1000;
-    if (!last || now - last >= (mist && !windy ? 100 : 1000 / 30)) {
+    if (now + 1 >= nextDraw) {
+      const period = mist && !windy ? 100 : hot && !windy ? 50 : 1000 / 30;
+      nextDraw = (nextDraw && now - nextDraw < period ? nextDraw : now) + period;
       const night = document.documentElement.classList.contains('night-ink');
       const index = current * 2 + Number(night);
       if (mist && !fx[index]) {
@@ -678,20 +685,19 @@ window.attachWeather = function (world, actor, redraw) {
         if (storm) lightning(c, t);
         if (windy) breeze(c, t, 1, night);
       }
-      if (hot && daylight() && now - lastHeat >= 1000 / 20) {
+      if (hot && daylight() && now - lastHeat >= 49) {
         if (!heatLayer) initHeat();
         heatLayer.hidden = false;
         summer(t);
         lastHeat = now;
       } else if (heatLayer && (!hot || !daylight())) heatLayer.hidden = true;
-      last = now;
     }
     if (!reduced.matches) frame = requestAnimationFrame(update);
   }
   function restart() {
     cancelAnimationFrame(frame);
     sizeSky();
-    last = 0;
+    nextDraw = 0;
     lastHeat = -Infinity;
     update(performance.now());
     if (reduced.matches) chip.dispatchEvent(new Event('weatherdrawn'));

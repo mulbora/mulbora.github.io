@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="MilkCat Studio developer page" />
+  <link rel="icon" href="../assets/web/studio.webp" />
   <title>MilkCat Studio · Developer Page</title>
   <style>
     :root {
@@ -100,6 +101,7 @@
       image-rendering: auto;
     }
 
+    .brand > div:last-child { min-width: 0; }
     .brand h1 {
       margin: 0;
       font-size: 18px;
@@ -185,6 +187,12 @@ main {
       footer { padding: 14px 16px; }
     }
 
+    @media (max-width: 365px) {
+      header, .brand { gap: 8px; }
+      .brand h1 { font-size: 16px; }
+      .logo { width: 46px; height: 46px; }
+    }
+
     .card > h2 {
       margin: 0 0 8px 0;
       font-size: 14px;
@@ -215,7 +223,7 @@ footer {
     <header>
       <div class="brand">
         <div class="logo" aria-hidden="true">
-          <img src="milkcat_logo_milk_512.png" alt="MilkCat Studio logo" />
+          <img src="../assets/web/studio.webp" width="54" height="54" alt="MilkCat Studio logo" />
         </div>
         <div>
           <h1>MilkCat Studio</h1>

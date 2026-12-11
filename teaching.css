@@ -1,17 +1,7 @@
-/* Home */
-.buttons .training{background:#8ce4c5;box-shadow:inset 0 3px #dbffdd,inset 0 -5px #46ad96,var(--shadow)}
-.home .buttons{gap:clamp(9px,1vw,18px)}
-.home .buttons .btn{padding-inline:clamp(12px,1.25vw,26px);gap:7px;white-space:nowrap}
-@media(max-width:1120px){.home .buttons .btn{padding-inline:11px;font-size:15px}}
-@media(max-width:850px){.home .buttons .btn{font-size:14px;padding-inline:8px;gap:4px}.home .buttons .ic{width:16px}}
-@media(max-width:760px){.home .buttons{gap:7px}.home .buttons .btn{font-size:clamp(12px,3.2vw,14px);min-height:41px;padding:8px 9px 10px}.home .title{left:5%;right:5%}}
-@media(max-width:395px){.home .buttons .btn{padding-inline:7px}.home .buttons .ic{width:14px}}
-@media(max-width:365px){.home .buttons .ic{display:none}.home .buttons .btn{padding-inline:8px}}
-@media(max-height:700px) and (max-width:760px),(min-aspect-ratio:6/5) and (max-height:610px){.home .buttons .btn{min-height:34px;font-size:12px;padding:6px 8px 8px}}
 /* Instructor and contact */
 .trainer,.inquiry{display:flex;align-items:center;gap:20px}
 .trainer{padding:26px 0;border-bottom:2px solid #c6c9b8}
-.trainer>img{background:#ffebac;border:2px solid var(--ink);border-radius:8px;image-rendering:pixelated;flex:none}
+.trainer>img{background:#ffebac;border:2px solid var(--ink);border-radius:8px;flex:none}
 .trainer h2,.inquiry h2{font-size:20px;line-height:1.5}
 .trainer h2 span{font:700 15px/1.5 system-ui;letter-spacing:-.02em;color:#066353;margin-left:9px}
 .trainer p,.inquiry p,.note-line,.check-note{color:#3d5463;font-size:15px;line-height:1.7;margin-top:6px}
@@ -30,19 +20,19 @@
  .trainer h2{font-size:17px}.trainer h2 span{display:block;font-size:12px;margin-left:0}
  .trainer p{grid-column:1/-1;grid-row:2;margin:0}
  .ask{font-size:13px;padding:8px 10px 10px;min-height:40px;gap:5px}.ask .px{width:18px;height:18px}
- .folio .practice{margin-top:22px} .record-area{padding-top:22px}.record-area .tabs{gap:6px}
- .record-area .tabs button{font-size:12px;padding-inline:7px}
+ .folio .practice{margin-top:22px} .record-area{padding-top:22px}
+
  .inquiry{flex-direction:column;align-items:flex-start;gap:12px;padding:17px}.inquiry h2{font-size:17px}.inquiry .ask{margin:0}
 
  .note-line,.check-note,.inquiry p{font-size:14px}
 }
-@media(max-width:440px){.record-area .tabs button{font-size:11px}.record-area .tabs button[aria-pressed=true]:before{display:none}}
-@media(max-width:360px){.trainer{grid-template-columns:42px 1fr auto;gap:7px}.trainer>img{width:42px;height:42px}.ask .px{display:none}.record-area .tabs button{padding-inline:5px}}
+
+@media(max-width:360px){.trainer{grid-template-columns:42px 1fr auto;gap:7px}.trainer>img{width:42px;height:42px}.ask .px{display:none}}
 /* Mission selector and workspace */
 .missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:19px 0 16px}
 .missions button{display:flex;align-items:center;justify-content:center;position:relative;gap:15px;padding:12px 6px 14px;background:#fffcef;border:2px solid var(--ink);border-radius:7px;box-shadow:0 3px var(--ink),inset 0 -5px #ebe2c6;font:700 17px/1.55 var(--font);text-align:left}
-.missions button:hover{background:#fff0b7}
-.missions [aria-pressed=true]{background:#ffdc79;box-shadow:0 3px var(--ink),inset 0 -5px #e9a334}
+.missions button[aria-pressed=false]:hover{background:#fff0b7}
+.missions [aria-pressed=true]{background:var(--selected);box-shadow:var(--pressed-shadow)}
 .missions small{display:block;font:600 13px/1.6 system-ui;color:#41566a;letter-spacing:-.025em}
 .missions svg,.missions img{width:38px;height:38px;shape-rendering:crispEdges}
 .missions .done:after{content:"✓";position:absolute;top:6px;right:8px;background:#0b7360;border-radius:50%;color:white;padding:1px 5px;font:bold 13px/1.4 system-ui}
@@ -51,7 +41,7 @@
 .mission-head{background:#fff4d2;border-bottom:2px solid var(--ink);padding:13px 21px;min-height:61px}
 .mission-head h3{font-size:18px;line-height:1.5}
 #stage-no{color:#155e50;border:1px solid #78ac97;background:#d4f0da;padding:3px 8px;border-radius:4px;white-space:nowrap;font:700 13px/1.5 var(--font)}
-#restart{margin-left:auto;white-space:nowrap;color:#455566;font-size:13px;padding:4px}
+#restart{font-weight:700;margin-left:auto;white-space:nowrap;color:#455566;font-size:13px;padding:4px}
 #restart:hover{text-decoration:underline}
 .bench{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:stretch}
 .guide{display:flex;flex-direction:column;background:#19324e;background-image:linear-gradient(#b8f5ff08 1px,transparent 1px),linear-gradient(90deg,#b8f5ff08 1px,transparent 1px);background-size:18px 18px;color:#f7fbff;padding:22px 24px;min-width:0}
@@ -83,15 +73,15 @@
 .progress i{flex:1;height:12px;background:#3b5872}
 .progress i.on{background:#80e7c7}
 .takeaway{padding:12px 22px;background:#eef3df;border-top:2px solid var(--ink);gap:13px;color:#324f4b;font-size:14px;min-height:64px}
-.milk-badge{width:38px;height:38px;flex:none;background:url(assets/milk-frames.png) 0 0/400% 400% no-repeat;image-rendering:pixelated}
+.milk-badge{width:38px;height:38px;flex:none;background:url(assets/web/milk-frames.webp) 0 0/400% 400% no-repeat;image-rendering:pixelated}
 .takeaway strong{color:#076955;margin-right:9px}
 #output{position:relative;display:flex;flex-direction:column;min-width:0;isolation:isolate}
 #output.in-progress:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 30%,#86f9ee40 48%,#82f5e5b0 49%,transparent 50%) 0 0/100% 210%;animation:scan .85s linear infinite;pointer-events:none}
 @keyframes scan{from{background-position:0 100%}to{background-position:0 -100%}}
-.scene-strip{background:url(assets/workshop.png) 50% 0/100% 304% no-repeat;aspect-ratio:3.04;position:relative;flex:none;overflow:hidden;image-rendering:pixelated;border-bottom:2px solid var(--ink)}
-.scene-strip.space{background-position-y:50%}
-.scene-strip.night{background-position-y:100%}
-.scene-strip.short{aspect-ratio:4.7;background-size:100% 470%;background-position-y:7%}
+.scene-strip{background:url(assets/web/cafe.webp) 50% 0/100% 101.333% no-repeat;aspect-ratio:3.04;position:relative;flex:none;overflow:hidden;image-rendering:pixelated;border-bottom:2px solid var(--ink)}
+.scene-strip.space{background-image:url(assets/web/space.webp);background-position-y:50%}
+.scene-strip.night{background-image:url(assets/web/stars.webp);background-position-y:100%}
+.scene-strip.short{aspect-ratio:4.7;background-size:100% 156.667%;background-position-y:46%}
 .scene-strip.space.short{background-position-y:50%}
 .shop-sign,.space-sign{position:absolute;left:14px;bottom:12px;padding:5px 12px;font:700 14px/1.55 var(--font);background:#132b43ee;color:#ffedb9;border:2px solid #fff2bb;border-radius:5px;box-shadow:0 2px #182942}
 .paper-area{padding:17px 21px 19px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:15px}
@@ -126,9 +116,9 @@
 .totals{font-size:13px;background:#e7f1ec;padding:9px 11px;color:#244b46;flex-wrap:wrap}
 .parcel{position:absolute;width:13%;bottom:12%;left:43%;filter:drop-shadow(0 4px 0 #15304569);animation:arrive .4s steps(8)}
 @keyframes arrive{from{left:6%}}
-.scene-strip.night{aspect-ratio:2.35;background-size:auto 305%;touch-action:pan-y;cursor:crosshair}
-#player{width:12%;aspect-ratio:1;position:absolute;bottom:13%;background:url(assets/milk-frames.png) 0 0/400% 400%;image-rendering:pixelated;transform:translateX(-50%)}
-#drop{position:absolute;transform:translate(-50%,-50%);width:6%;filter:drop-shadow(0 2px 1px #192c60)}
+.scene-strip.night{aspect-ratio:2.35;background-size:auto 101.667%;touch-action:pan-y;cursor:crosshair}
+#player{width:12%;aspect-ratio:1;position:absolute;bottom:13%;background:url(assets/web/milk-frames.webp) 0 0/400% 400%;image-rendering:pixelated;transform:translateX(-50%)}
+#drop{position:absolute;top:14%;transform:translate(-50%,-50%);width:6%;filter:drop-shadow(0 2px 1px #192c60)}
 #points{position:absolute;left:4%;top:6%;background:#152b50e8;font:700 13px/1.5 var(--font);padding:5px 9px;border-radius:4px;color:#ffedb0}
 .gamebar .ctrl{flex:1;min-width:51px;white-space:nowrap}
 .gamebar .mute{background:#f4e3bc}
@@ -169,5 +159,5 @@ button[data-product]:disabled{cursor:default}
 #actions:has(button+button) button:focus-visible{outline-color:#ffde84}
 #output .parcel{z-index:1}
 .space .space-sign:has(+.parcel){display:none}
-#output .night{background-position-y:99.87%}
+
 @media(max-width:760px){.missions .done:after{top:4px;right:4px;font-size:10px}.guide:has(#actions button+button) #actions{grid-template-columns:repeat(2,minmax(0,1fr))}.guide:has(#actions button+button) #actions button{font-size:12px;padding:8px 4px 10px}}
