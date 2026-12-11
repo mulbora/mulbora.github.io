@@ -112,7 +112,7 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
     rgba(17,29,80,calc(.34 * var(--midnight,0))) 68%,
     rgba(5,11,46,calc(.69 * var(--midnight,0))));
 }
-.daylight .scene .world:not(.reflection),.daylight .scene::before{filter:var(--sky-filter,none);transition:filter 10s linear}
+.daylight .scene .world:not(.reflection,.town-lights),.daylight .scene::before{filter:var(--sky-filter,none);transition:filter 10s linear}
 
 /* The light map shares the panorama's crop, but sits above the night tint. */
 .scene .reflection{
@@ -120,3 +120,5 @@ dialog{padding:36px;color:var(--ink);max-width:92vw}dialog::backdrop{background:
   opacity:calc(var(--midnight,0) * var(--spill,.44));
 }
 .night-ink .role,.night-ink .title h2{color:#fffae5;text-shadow:0 2px #14213f,1px 0 #14213f}
+
+.scene .town-lights{z-index:0;pointer-events:none;mix-blend-mode:screen;image-rendering:auto}
